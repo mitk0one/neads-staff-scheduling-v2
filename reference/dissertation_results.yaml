@@ -1,0 +1,43 @@
+# Values copied from the tables in the dissertation. Used only for the
+# comparison in comparison_with_dissertation.csv; they do not affect the runs.
+table_21_16:
+  type: runs
+  values:
+    strong:
+      vnd: {8: 10206}
+      vns: {8: 8811}
+      fix_and_optimize: {8: 8857}
+      local_branching: {8: 9878}
+table_21_16_exploratory:
+  type: runs
+  values:
+    strong:
+      vnd_wide: {8: 8797}
+      vns_wide: {8: 8690}
+      fix_and_optimize_wide: {8: 9539}
+      local_branching_wide: {8: 9878}
+    weak:
+      vnd_wide: {8: 15054}
+      vns_wide: {8: 10160}
+      fix_and_optimize_wide: {8: 14833}
+      local_branching_wide: {8: 11167}
+table_21_17:
+  type: means
+  means:
+    strong: {uniform_alns: 8672.3, adaptive_alns: 8851.8, linucb_alns: 8801.4, vns: 9466.1}
+    weak: {uniform_alns: 10743.4, adaptive_alns: 11147.5, linucb_alns: 10770.0, vns: 38270.6, local_branching_standard: 25806}
+table_21_22:
+  type: means
+  means:
+    strong: {A_uniform: 8753.0, B_local_branching: 8806.0, C_fix_and_optimize: 8655.0, D_both: 8556.5}
+    weak: {A_uniform: 9445.875, B_local_branching: 10017.625, C_fix_and_optimize: 9540.25, D_both: 9774.125}
+table_21_23:
+  type: runs
+  values:
+    strong:
+      uniform_alns: {16: 8710, 17: 8532, 18: 8730, 19: 8610, 20: 8257}
+    weak:
+      uniform_alns: {16: 10666, 17: 9706, 18: 9806, 19: 9644, 20: 9967}
+  means:
+    strong: {uniform_alns: 8567.8}
+    weak: {uniform_alns: 9957.8}

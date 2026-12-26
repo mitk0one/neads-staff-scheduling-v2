@@ -1,0 +1,18 @@
+# Sequences with a separate final stage (table 21.22).
+# 4 sequences x 8 seeds x 2 starting schedules x 30 minutes = about 32 hours.
+name: table_21_22
+dissertation_table: table_21_22
+instance: data/Instance3.txt
+starts:
+  strong: data/start_strong_10384.json
+  weak: data/start_weak_60621.json
+
+sequences:   # [method, seconds]
+  A_uniform: [[uniform_alns, 1800]]
+  B_local_branching: [[uniform_alns, 1200], [local_branching, 600]]
+  C_fix_and_optimize: [[uniform_alns, 1200], [fix_and_optimize, 600]]
+  D_both: [[uniform_alns, 1200], [fix_and_optimize, 300], [local_branching, 300]]
+seeds: [4201, 4202, 4203, 4204, 4205, 4206, 4207, 4208]
+evaluation_limit: null
+seed_namespace: final-pipeline-v1
+parallel_runs: 1

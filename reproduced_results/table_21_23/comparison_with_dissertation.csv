@@ -1,0 +1,13 @@
+﻿start,method,seed,dissertation,reproduced,difference_percent
+strong,uniform_alns,16,8710,8690,-0.23
+strong,uniform_alns,17,8532,8650,1.38
+strong,uniform_alns,18,8730,8817,1.0
+strong,uniform_alns,19,8610,8690,0.93
+strong,uniform_alns,20,8257,8770,6.21
+weak,uniform_alns,16,10666,9488,-11.04
+weak,uniform_alns,17,9706,10143,4.5
+weak,uniform_alns,18,9806,9756,-0.51
+weak,uniform_alns,19,9644,8744,-9.33
+weak,uniform_alns,20,9967,11101,11.38
+strong,uniform_alns,mean of 5,8567.8,8723.4,1.82
+weak,uniform_alns,mean of 5,9957.8,9846.4,-1.12

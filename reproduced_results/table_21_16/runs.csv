@@ -1,0 +1,5 @@
+﻿start,method,seed,start_penalty,final_penalty,improvement_percent,critical,contract,fairness,preferences,evaluations,steps,solver_calls,solver_seconds,seconds,late_results_not_used,fingerprint
+strong,vnd,8,10384,9332,10.13,0,7900,1212,220,394,373,52,124.6,132.4,0,sha256:828ce03d8151a7dbe82b67475d1ab448bc51119573e926a776862c572656d21c
+strong,vns,8,10384,9530,8.22,0,7900,1330,300,399,393,66,230.7,240.3,0,sha256:851c81dbd6db043bfa7c8acad00ac705dade28f5777e54821005188a35fd27ea
+strong,fix_and_optimize,8,10384,8790,15.35,0,7100,1330,360,393,196,195,455.8,484.2,0,sha256:4384ee6b071288a687f37a6b276c8a44d7fbcf458f2906af6d12eb82e89ef489
+strong,local_branching,8,10384,9878,4.87,0,7900,1738,240,71,32,32,455.0,456.2,0,sha256:d3d20508404527f2a945827d75a7d3f20f92d34bca227dd69ffe9d171c507e8d

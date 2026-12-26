@@ -1,0 +1,15 @@
+# Ways of choosing the next action (table 21.17 and figure 21.2).
+# 5 methods x 10 seeds x 2 starting schedules, each up to 400 evaluations or 30 minutes.
+# For a shorter check, reduce the lists methods and seeds.
+name: table_21_17
+dissertation_table: table_21_17
+instance: data/Instance3.txt
+starts:
+  strong: data/start_strong_10384.json
+  weak: data/start_weak_60621.json
+
+methods: [uniform_alns, adaptive_alns, linucb_alns, vns, local_branching_standard]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+time_limit_seconds: 1800
+evaluation_limit: 400
+parallel_runs: 1

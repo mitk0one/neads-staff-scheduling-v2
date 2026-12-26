@@ -1,0 +1,1906 @@
+# configs/methods.yaml
+# Settings of all methods used in Study 3, version 2.
+# This file is normally not changed. Which methods to run, for how long and with
+# which seeds is set in configs/experiment.yaml and the other configurations.
+#
+# action_library: the shared library of 16 actions (section 21.2.5).
+action_library:
+- name: shift_reassign
+  label: alns_shift
+  size: small
+  target: auto
+  effort_tier: cheap
+- name: same_day_swap
+  label: alns_swap
+  size: small
+  target: auto
+  effort_tier: cheap
+- name: block_swap
+  label: alns_block
+  size: small
+  target: auto
+  effort_tier: cheap
+- name: multi_nurse_cycle
+  label: alns_cycle
+  size: small
+  target: random
+  effort_tier: cheap
+- name: weekend_block_swap
+  label: alns_weekend
+  size: small
+  target:
+  - max_weekends
+  - fairness
+  - preferences
+  effort_tier: cheap
+- name: targeted_reconstruct
+  label: alns_small_locked_cp
+  size: small
+  target: auto
+  work_off: locked
+  engine: cp_sat
+  effort_tier: short
+  parameters:
+    time_limit_seconds: 2
+- name: targeted_reconstruct
+  label: alns_medium_released_cp
+  size: medium
+  target: auto
+  work_off: released
+  engine: cp_sat
+  effort_tier: medium
+  parameters:
+    time_limit_seconds: 5
+- name: targeted_reconstruct
+  label: alns_medium_released_milp
+  size: medium
+  target: auto
+  work_off: released
+  engine: milp
+  effort_tier: medium
+  parameters:
+    time_limit_seconds: 5
+- name: targeted_reconstruct
+  label: alns_large_released_cp
+  size: large
+  target: auto
+  work_off: released
+  engine: cp_sat
+  effort_tier: long
+  parameters:
+    time_limit_seconds: 10
+- name: random_reconstruct
+  label: alns_random_medium_cp
+  size: medium
+  target: random
+  work_off: released
+  engine: cp_sat
+  effort_tier: medium
+  parameters:
+    time_limit_seconds: 5
+- name: random_reconstruct
+  label: alns_random_large_cp
+  size: large
+  target: random
+  work_off: released
+  engine: cp_sat
+  effort_tier: long
+  parameters:
+    time_limit_seconds: 10
+- name: fix_and_optimize
+  label: alns_coordinated_medium_cp
+  size: medium
+  target: auto
+  work_off: released
+  engine: cp_sat
+  effort_tier: medium
+  parameters:
+    family: auto
+    adjacent_days: 1
+    partner_count: 5
+    target_policy: cycle_active
+    time_limit_seconds: 8
+- name: fix_and_optimize
+  label: alns_mixed_large_milp
+  size: large
+  target: auto
+  work_off: released
+  engine: milp
+  effort_tier: long
+  parameters:
+    family: mixed
+    adjacent_days: 2
+    partner_count: 9
+    target_policy: cycle_active
+    time_limit_seconds: 12
+- name: local_branching
+  label: alns_lb_milp_k2
+  size: large
+  target: random
+  work_off: released
+  engine: milp
+  effort_tier: short
+  parameters:
+    radius: 2
+    time_limit_seconds: 5
+- name: local_branching
+  label: alns_lb_milp_k4
+  size: large
+  target: random
+  work_off: released
+  engine: milp
+  effort_tier: medium
+  parameters:
+    radius: 4
+    time_limit_seconds: 8
+- name: local_branching
+  label: alns_lb_milp_k8
+  size: large
+  target: random
+  work_off: released
+  engine: milp
+  effort_tier: long
+  parameters:
+    radius: 8
+    time_limit_seconds: 12
+methods:
+  uniform_alns:
+    label: Uniform choice (Uniform ALNS)
+    algorithm: alns_uniform
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 2
+          window_days: 3
+          block_days: 2
+          max_changes: 4
+        medium:
+          nurses: 4
+          window_days: 7
+          block_days: 3
+          max_changes: 12
+        large:
+          nurses: 6
+          window_days: 10
+          block_days: 5
+          max_changes: 30
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      coverage:
+        mode: 'off'
+      alns:
+        selector: uniform
+        initial_weight: 1.0
+        minimum_weight: 0.05
+        weight_overrides: {}
+        segment_length: 20
+        reaction_factor: 0.2
+        rewards:
+          new_global_best: 8
+          accepted_current_improvement: 4
+          accepted_non_improving: 1
+          rejected: 0
+          solver_failure: 0
+          critical_unsafe: 0
+          no_effect: 0
+        allow_equal_plateau: true
+        reference_worsening_fraction: 0.01
+        initial_acceptance_probability: 0.5
+        cooling_rate: 0.995
+        minimum_temperature: 0.01
+        recent_window: 20
+      neighborhoods: action_library
+      algorithm: alns_uniform
+  adaptive_alns:
+    label: Choice by accumulated results (ALNS)
+    algorithm: alns
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 2
+          window_days: 3
+          block_days: 2
+          max_changes: 4
+        medium:
+          nurses: 4
+          window_days: 7
+          block_days: 3
+          max_changes: 12
+        large:
+          nurses: 6
+          window_days: 10
+          block_days: 5
+          max_changes: 30
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      coverage:
+        mode: 'off'
+      alns:
+        selector: adaptive_weight
+        initial_weight: 1.0
+        minimum_weight: 0.05
+        weight_overrides: {}
+        segment_length: 20
+        reaction_factor: 0.2
+        rewards:
+          new_global_best: 8
+          accepted_current_improvement: 4
+          accepted_non_improving: 1
+          rejected: 0
+          solver_failure: 0
+          critical_unsafe: 0
+          no_effect: 0
+        allow_equal_plateau: true
+        reference_worsening_fraction: 0.01
+        initial_acceptance_probability: 0.5
+        cooling_rate: 0.995
+        minimum_temperature: 0.01
+        recent_window: 20
+      neighborhoods: action_library
+      algorithm: alns
+  linucb_alns:
+    label: Choice by current state - linear model (LinUCB)
+    algorithm: alns_contextual_linucb
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 2
+          window_days: 3
+          block_days: 2
+          max_changes: 4
+        medium:
+          nurses: 4
+          window_days: 7
+          block_days: 3
+          max_changes: 12
+        large:
+          nurses: 6
+          window_days: 10
+          block_days: 5
+          max_changes: 30
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      coverage:
+        mode: 'off'
+      alns:
+        selector: contextual_linucb
+        initial_weight: 1.0
+        minimum_weight: 0.05
+        weight_overrides: {}
+        segment_length: 20
+        reaction_factor: 0.2
+        rewards:
+          new_global_best: 8
+          accepted_current_improvement: 4
+          accepted_non_improving: 1
+          rejected: 0
+          solver_failure: 0
+          critical_unsafe: 0
+          no_effect: 0
+        allow_equal_plateau: true
+        reference_worsening_fraction: 0.01
+        initial_acceptance_probability: 0.5
+        cooling_rate: 0.995
+        minimum_temperature: 0.01
+        recent_window: 20
+        contextual:
+          alpha: 1.0
+          lambda: 1.0
+          reward_scale: 0.02
+          failure_reward: 0.0
+          attempts_since_best_scale: 20.0
+          normalized_penalty_clip: 2.0
+          tie_tolerance: 1.0e-12
+          feature_set: primary
+          reward_mode: normalized_gain
+      neighborhoods: action_library
+      algorithm: alns_contextual_linucb
+  greedy_linear_alns:
+    label: Linear model without uncertainty
+    algorithm: alns_contextual_greedy
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 2
+          window_days: 3
+          block_days: 2
+          max_changes: 4
+        medium:
+          nurses: 4
+          window_days: 7
+          block_days: 3
+          max_changes: 12
+        large:
+          nurses: 6
+          window_days: 10
+          block_days: 5
+          max_changes: 30
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      coverage:
+        mode: 'off'
+      alns:
+        selector: contextual_greedy
+        initial_weight: 1.0
+        minimum_weight: 0.05
+        weight_overrides: {}
+        segment_length: 20
+        reaction_factor: 0.2
+        rewards:
+          new_global_best: 8
+          accepted_current_improvement: 4
+          accepted_non_improving: 1
+          rejected: 0
+          solver_failure: 0
+          critical_unsafe: 0
+          no_effect: 0
+        allow_equal_plateau: true
+        reference_worsening_fraction: 0.01
+        initial_acceptance_probability: 0.5
+        cooling_rate: 0.995
+        minimum_temperature: 0.01
+        recent_window: 20
+        contextual:
+          alpha: 0.0
+          lambda: 1.0
+          reward_scale: 0.02
+          failure_reward: 0.0
+          attempts_since_best_scale: 20.0
+          normalized_penalty_clip: 2.0
+          tie_tolerance: 1.0e-12
+          feature_set: primary
+          reward_mode: normalized_gain
+      neighborhoods: action_library
+      algorithm: alns_contextual_greedy
+  vnd:
+    label: Local search without temporary worsening (VND)
+    algorithm: vnd
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 120
+      size_profiles:
+        small:
+          nurses: 4
+          window_days: 5
+          block_days: 3
+          max_changes: 8
+        medium:
+          nurses: 8
+          window_days: 8
+          block_days: 5
+          max_changes: 24
+        large:
+          nurses: 12
+          window_days: 12
+          block_days: 7
+          max_changes: 50
+        extra_large:
+          nurses: 20
+          window_days: 14
+          block_days: 10
+          max_changes: 100
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      neighborhoods:
+      - name: shift_reassign
+        label: cheap_shift_s12
+        size: small
+        trials: 12
+        target: auto
+      - name: same_day_swap
+        label: cheap_swap_s16
+        size: small
+        trials: 16
+        target: auto
+      - name: multi_nurse_cycle
+        label: cheap_cycle_s8
+        size: small
+        trials: 8
+        target: random
+      - name: block_swap
+        label: block_small_s12
+        size: small
+        trials: 12
+        target: auto
+      - name: block_swap
+        label: block_medium_s8
+        size: medium
+        trials: 8
+        target: auto
+      - name: weekend_block_swap
+        label: weekend_s8
+        size: small
+        trials: 8
+        target:
+        - max_weekends
+        - fairness
+        - preferences
+      - name: targeted_reconstruct
+        label: small_locked_cp
+        size: small
+        trials: 4
+        target: auto
+        work_off: locked
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 2
+      - name: targeted_reconstruct
+        label: small_released_cp
+        size: small
+        trials: 4
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 3
+      - name: targeted_reconstruct
+        label: medium_released_cp
+        size: medium
+        trials: 4
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 8
+      - name: targeted_reconstruct
+        label: medium_released_milp
+        size: medium
+        trials: 4
+        target: auto
+        work_off: released
+        engine: milp
+        parameters:
+          time_limit_seconds: 8
+      - name: targeted_reconstruct
+        label: large_released_cp
+        size: large
+        trials: 3
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 15
+      - name: fix_and_optimize
+        label: coordinated_medium_cp
+        size: medium
+        trials: 8
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 7
+          target_policy: cycle_active
+          time_limit_seconds: 10
+      algorithm: vnd
+  vns:
+    label: Local search with temporary worsening (VNS)
+    algorithm: vns
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 60
+      size_profiles:
+        small:
+          nurses: 4
+          window_days: 5
+          block_days: 3
+          max_changes: 8
+        medium:
+          nurses: 8
+          window_days: 8
+          block_days: 5
+          max_changes: 24
+        large:
+          nurses: 12
+          window_days: 12
+          block_days: 7
+          max_changes: 50
+        extra_large:
+          nurses: 20
+          window_days: 14
+          block_days: 10
+          max_changes: 100
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      shake_neighborhoods:
+      - name: same_day_swap
+        label: shake_swap_small
+        size: small
+        trials: 4
+        target: random
+      - name: block_swap
+        label: shake_block_small
+        size: small
+        trials: 4
+        target: random
+      - name: block_swap
+        label: shake_block_medium
+        size: medium
+        trials: 4
+        target: random
+      - name: block_swap
+        label: shake_block_large
+        size: large
+        trials: 3
+        target: random
+      - name: random_reconstruct
+        label: shake_reconstruct_medium_cp
+        size: medium
+        trials: 2
+        target: random
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 5
+      - name: random_reconstruct
+        label: shake_reconstruct_large_cp
+        size: large
+        trials: 2
+        target: random
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 10
+      - name: fix_and_optimize
+        label: shake_coordinated_medium_cp
+        size: medium
+        trials: 4
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 7
+          target_policy: cycle_active
+          time_limit_seconds: 10
+      - name: fix_and_optimize
+        label: shake_coordinated_large_milp
+        size: large
+        trials: 2
+        target: random
+        work_off: released
+        engine: milp
+        parameters:
+          family: mixed
+          adjacent_days: 2
+          partner_count: 11
+          time_limit_seconds: 15
+      local_descent_neighborhoods:
+      - name: shift_reassign
+        label: descent_shift
+        size: small
+        trials: 8
+        target: auto
+      - name: same_day_swap
+        label: descent_swap
+        size: small
+        trials: 10
+        target: auto
+      - name: block_swap
+        label: descent_block
+        size: small
+        trials: 8
+        target: auto
+      - name: targeted_reconstruct
+        label: descent_small_locked_cp
+        size: small
+        trials: 3
+        target: auto
+        work_off: locked
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 2
+      - name: targeted_reconstruct
+        label: descent_medium_released_cp
+        size: medium
+        trials: 3
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 6
+      - name: fix_and_optimize
+        label: descent_coordinated_cp
+        size: medium
+        trials: 4
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 7
+          target_policy: cycle_active
+          time_limit_seconds: 8
+      - name: local_branching
+        label: descent_lb_k2
+        size: large
+        trials: 1
+        target: random
+        work_off: released
+        engine: milp
+        parameters:
+          radius: 2
+          time_limit_seconds: 5
+      - name: local_branching
+        label: descent_lb_k4
+        size: large
+        trials: 1
+        target: random
+        work_off: released
+        engine: milp
+        parameters:
+          radius: 4
+          time_limit_seconds: 8
+      algorithm: vns
+  fix_and_optimize:
+    label: Optimising an area around a violation (Fix-and-Optimize)
+    algorithm: fix_and_optimize
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 4
+          window_days: 5
+          block_days: 3
+          max_changes: 8
+        medium:
+          nurses: 8
+          window_days: 8
+          block_days: 5
+          max_changes: 24
+        large:
+          nurses: 12
+          window_days: 12
+          block_days: 7
+          max_changes: 50
+        extra_large:
+          nurses: 20
+          window_days: 14
+          block_days: 10
+          max_changes: 100
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      neighborhoods:
+      - name: fix_and_optimize
+        label: deep_small_locked_cp
+        size: small
+        trials: 14
+        target: auto
+        work_off: locked
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 3
+          target_policy: cycle_active
+          time_limit_seconds: 3
+      - name: fix_and_optimize
+        label: deep_small_released_cp
+        size: small
+        trials: 14
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 3
+          target_policy: cycle_active
+          time_limit_seconds: 5
+      - name: fix_and_optimize
+        label: deep_medium_cp
+        size: medium
+        trials: 28
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 7
+          target_policy: cycle_active
+          time_limit_seconds: 10
+      - name: fix_and_optimize
+        label: deep_medium_milp
+        size: medium
+        trials: 14
+        target: auto
+        work_off: released
+        engine: milp
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 7
+          target_policy: cycle_active
+          time_limit_seconds: 12
+      - name: fix_and_optimize
+        label: deep_two_weekends_cp
+        size: large
+        trials: 4
+        target: max_weekends
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: weekend_linked
+          adjacent_days: 2
+          linked_weekends: 2
+          partner_count: 11
+          time_limit_seconds: 25
+      - name: fix_and_optimize
+        label: deep_large_cp
+        size: large
+        trials: 28
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 2
+          partner_count: 11
+          target_policy: cycle_active
+          time_limit_seconds: 20
+      - name: fix_and_optimize
+        label: deep_large_milp
+        size: large
+        trials: 14
+        target: auto
+        work_off: released
+        engine: milp
+        parameters:
+          family: auto
+          adjacent_days: 2
+          partner_count: 11
+          target_policy: cycle_active
+          time_limit_seconds: 20
+      - name: fix_and_optimize
+        label: deep_broad_cp
+        size: extra_large
+        trials: 14
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 2
+          partner_count: 19
+          target_policy: cycle_active
+          time_limit_seconds: 30
+      - name: fix_and_optimize
+        label: deep_broad_mixed_milp
+        size: extra_large
+        trials: 7
+        target: random
+        work_off: released
+        engine: milp
+        parameters:
+          family: mixed
+          adjacent_days: 2
+          partner_count: 19
+          time_limit_seconds: 30
+      algorithm: fix_and_optimize
+  local_branching:
+    label: Search within a limited radius (Local Branching)
+    algorithm: local_branching
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 2
+          window_days: 3
+          block_days: 2
+          max_changes: 4
+        medium:
+          nurses: 4
+          window_days: 7
+          block_days: 3
+          max_changes: 12
+        large:
+          nurses: 6
+          window_days: 10
+          block_days: 5
+          max_changes: 30
+      reconstruction:
+        engine: milp
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      neighborhoods:
+      - name: local_branching
+        label: deep_k1
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 1
+          solver_time_limits:
+          - 3
+          - 8
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k2
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 2
+          solver_time_limits:
+          - 4
+          - 10
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k3
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 3
+          solver_time_limits:
+          - 5
+          - 12
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k4
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 4
+          solver_time_limits:
+          - 6
+          - 15
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k6
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 6
+          solver_time_limits:
+          - 8
+          - 18
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k8
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 8
+          solver_time_limits:
+          - 10
+          - 22
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k12
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 12
+          solver_time_limits:
+          - 15
+          - 30
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k16
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 16
+          solver_time_limits:
+          - 20
+          - 40
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k20
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 20
+          solver_time_limits:
+          - 25
+          - 50
+          retry_if: no_feasible
+      - name: local_branching
+        label: deep_k30
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 30
+          solver_time_limits:
+          - 30
+          - 60
+          retry_if: no_feasible
+      algorithm: local_branching
+  local_branching_standard:
+    label: Local Branching - standard profile (table 21.17)
+    algorithm: local_branching
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 2
+          window_days: 3
+          block_days: 2
+          max_changes: 4
+        medium:
+          nurses: 4
+          window_days: 7
+          block_days: 3
+          max_changes: 12
+        large:
+          nurses: 6
+          window_days: 10
+          block_days: 5
+          max_changes: 30
+      reconstruction:
+        engine: milp
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      neighborhoods:
+      - name: local_branching
+        label: standard_k1
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 1
+          solver_time_limits:
+          - 2
+          - 5
+          retry_if: no_feasible
+      - name: local_branching
+        label: standard_k2
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 2
+          solver_time_limits:
+          - 3
+          - 6
+          retry_if: no_feasible
+      - name: local_branching
+        label: standard_k3
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 3
+          solver_time_limits:
+          - 4
+          - 8
+          retry_if: no_feasible
+      - name: local_branching
+        label: standard_k4
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 4
+          solver_time_limits:
+          - 5
+          - 10
+          retry_if: no_feasible
+      - name: local_branching
+        label: standard_k6
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 6
+          solver_time_limits:
+          - 7
+          - 14
+          retry_if: no_feasible
+      - name: local_branching
+        label: standard_k8
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 8
+          solver_time_limits:
+          - 10
+          - 20
+          retry_if: no_feasible
+      - name: local_branching
+        label: standard_k12
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 12
+          solver_time_limits:
+          - 15
+          - 25
+          retry_if: no_feasible
+      - name: local_branching
+        label: standard_k16
+        size: large
+        trials: 2
+        target: random
+        parameters:
+          radius: 16
+          solver_time_limits:
+          - 20
+          - 30
+          retry_if: no_feasible
+      algorithm: local_branching
+  vnd_wide:
+    label: VND - exploratory profile (table 21.16)
+    algorithm: vnd
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 120
+      size_profiles:
+        small:
+          nurses: 4
+          window_days: 5
+          block_days: 3
+          max_changes: 8
+        medium:
+          nurses: 8
+          window_days: 8
+          block_days: 5
+          max_changes: 24
+        large:
+          nurses: 12
+          window_days: 12
+          block_days: 7
+          max_changes: 50
+        extra_large:
+          nurses: 20
+          window_days: 14
+          block_days: 10
+          max_changes: 100
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      coverage:
+        mode: coverage_then_search
+        minimum_cheap_attempts: 12
+        minimum_reconstruction_attempts: 5
+        minimum_local_branching_attempts: 3
+        exploitation_after_coverage: true
+      neighborhoods:
+      - name: shift_reassign
+        label: cheap_shift_s12
+        size: small
+        trials: 12
+        target: auto
+      - name: same_day_swap
+        label: cheap_swap_s16
+        size: small
+        trials: 16
+        target: auto
+      - name: multi_nurse_cycle
+        label: cheap_cycle_s8
+        size: small
+        trials: 8
+        target: random
+      - name: block_swap
+        label: block_small_s12
+        size: small
+        trials: 12
+        target: auto
+      - name: block_swap
+        label: block_medium_s8
+        size: medium
+        trials: 8
+        target: auto
+      - name: weekend_block_swap
+        label: weekend_s8
+        size: small
+        trials: 8
+        target:
+        - max_weekends
+        - fairness
+        - preferences
+      - name: targeted_reconstruct
+        label: small_locked_cp
+        size: small
+        trials: 4
+        target: auto
+        work_off: locked
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 2
+      - name: targeted_reconstruct
+        label: small_released_cp
+        size: small
+        trials: 4
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 3
+      - name: targeted_reconstruct
+        label: medium_released_cp
+        size: medium
+        trials: 4
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 8
+      - name: targeted_reconstruct
+        label: medium_released_milp
+        size: medium
+        trials: 4
+        target: auto
+        work_off: released
+        engine: milp
+        parameters:
+          time_limit_seconds: 8
+      - name: targeted_reconstruct
+        label: large_released_cp
+        size: large
+        trials: 3
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 15
+      - name: fix_and_optimize
+        label: coordinated_medium_cp
+        size: medium
+        trials: 8
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 7
+          target_policy: cycle_active
+          time_limit_seconds: 10
+      algorithm: vnd
+  vns_wide:
+    label: VNS - exploratory profile (table 21.16)
+    algorithm: vns
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 60
+      size_profiles:
+        small:
+          nurses: 4
+          window_days: 5
+          block_days: 3
+          max_changes: 8
+        medium:
+          nurses: 8
+          window_days: 8
+          block_days: 5
+          max_changes: 24
+        large:
+          nurses: 12
+          window_days: 12
+          block_days: 7
+          max_changes: 50
+        extra_large:
+          nurses: 20
+          window_days: 14
+          block_days: 10
+          max_changes: 100
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      coverage:
+        mode: coverage_then_search
+        minimum_cheap_attempts: 12
+        minimum_reconstruction_attempts: 5
+        minimum_local_branching_attempts: 3
+        exploitation_after_coverage: true
+      shake_neighborhoods:
+      - name: same_day_swap
+        label: shake_swap_small
+        size: small
+        trials: 4
+        target: random
+      - name: block_swap
+        label: shake_block_small
+        size: small
+        trials: 4
+        target: random
+      - name: block_swap
+        label: shake_block_medium
+        size: medium
+        trials: 4
+        target: random
+      - name: block_swap
+        label: shake_block_large
+        size: large
+        trials: 3
+        target: random
+      - name: random_reconstruct
+        label: shake_reconstruct_medium_cp
+        size: medium
+        trials: 2
+        target: random
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 5
+      - name: random_reconstruct
+        label: shake_reconstruct_large_cp
+        size: large
+        trials: 2
+        target: random
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 10
+      - name: fix_and_optimize
+        label: shake_coordinated_medium_cp
+        size: medium
+        trials: 4
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 7
+          target_policy: cycle_active
+          time_limit_seconds: 10
+      - name: fix_and_optimize
+        label: shake_coordinated_large_milp
+        size: large
+        trials: 2
+        target: random
+        work_off: released
+        engine: milp
+        parameters:
+          family: mixed
+          adjacent_days: 2
+          partner_count: 11
+          time_limit_seconds: 15
+      local_descent_neighborhoods:
+      - name: shift_reassign
+        label: descent_shift
+        size: small
+        trials: 8
+        target: auto
+      - name: same_day_swap
+        label: descent_swap
+        size: small
+        trials: 10
+        target: auto
+      - name: block_swap
+        label: descent_block
+        size: small
+        trials: 8
+        target: auto
+      - name: targeted_reconstruct
+        label: descent_small_locked_cp
+        size: small
+        trials: 3
+        target: auto
+        work_off: locked
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 2
+      - name: targeted_reconstruct
+        label: descent_medium_released_cp
+        size: medium
+        trials: 3
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          time_limit_seconds: 6
+      - name: fix_and_optimize
+        label: descent_coordinated_cp
+        size: medium
+        trials: 4
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          adjacent_days: 1
+          partner_count: 7
+          target_policy: cycle_active
+          time_limit_seconds: 8
+      - name: local_branching
+        label: descent_lb_k2
+        size: large
+        trials: 1
+        target: random
+        work_off: released
+        engine: milp
+        parameters:
+          radius: 2
+          time_limit_seconds: 5
+      - name: local_branching
+        label: descent_lb_k4
+        size: large
+        trials: 1
+        target: random
+        work_off: released
+        engine: milp
+        parameters:
+          radius: 4
+          time_limit_seconds: 8
+      algorithm: vns
+  fix_and_optimize_wide:
+    label: Fix-and-Optimize - exploratory profile
+    algorithm: fix_and_optimize
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 4
+          window_days: 5
+          block_days: 3
+          max_changes: 8
+        medium:
+          nurses: 8
+          window_days: 8
+          block_days: 5
+          max_changes: 24
+        large:
+          nurses: 12
+          window_days: 12
+          block_days: 7
+          max_changes: 50
+        extra_large:
+          nurses: 20
+          window_days: 14
+          block_days: 10
+          max_changes: 100
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      coverage:
+        mode: coverage_then_search
+        minimum_cheap_attempts: 12
+        minimum_reconstruction_attempts: 5
+        minimum_local_branching_attempts: 3
+        exploitation_after_coverage: true
+      neighborhoods:
+      - name: fix_and_optimize
+        label: coverage_rest_medium_cp
+        size: medium
+        target:
+        - min_consecutive_off
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: rest_linked
+          adjacent_days: 2
+          partner_count: 7
+          time_limit_seconds: 8
+      - name: fix_and_optimize
+        label: coverage_work_pattern_medium_cp
+        size: medium
+        target:
+        - min_consecutive_work
+        - max_consecutive_work
+        - forbidden_successions
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: work_pattern_linked
+          adjacent_days: 2
+          partner_count: 7
+          time_limit_seconds: 8
+      - name: fix_and_optimize
+        label: coverage_fairness_medium_cp
+        size: medium
+        target:
+        - fairness
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: fairness_transfer
+          adjacent_days: 1
+          partner_count: 7
+          time_limit_seconds: 8
+      - name: fix_and_optimize
+        label: coverage_preferences_medium_cp
+        size: medium
+        target:
+        - preferences
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: preference_linked
+          adjacent_days: 1
+          partner_count: 7
+          time_limit_seconds: 8
+      - name: fix_and_optimize
+        label: coverage_workload_medium_cp
+        size: medium
+        target:
+        - min_workload
+        - max_workload
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: workload_balancing
+          adjacent_days: 1
+          partner_count: 7
+          time_limit_seconds: 8
+      - name: fix_and_optimize
+        label: coverage_quota_medium_cp
+        size: medium
+        target:
+        - type_quota
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: shift_quota_balancing
+          adjacent_days: 1
+          partner_count: 7
+          time_limit_seconds: 8
+      - name: fix_and_optimize
+        label: coverage_staffing_medium_cp
+        size: medium
+        target:
+        - understaffing
+        - overstaffing
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: staffing_efficiency
+          adjacent_days: 1
+          partner_count: 7
+          time_limit_seconds: 8
+      - name: fix_and_optimize
+        label: coverage_small_locked_cp
+        size: small
+        target: auto
+        work_off: locked
+        engine: cp_sat
+        parameters:
+          family: auto
+          target_policy: cycle_active
+          adjacent_days: 1
+          partner_count: 3
+          time_limit_seconds: 3
+      - name: fix_and_optimize
+        label: coverage_small_released_cp
+        size: small
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          target_policy: cycle_active
+          adjacent_days: 1
+          partner_count: 3
+          time_limit_seconds: 4
+      - name: fix_and_optimize
+        label: coverage_medium_cp
+        size: medium
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          target_policy: cycle_active
+          adjacent_days: 1
+          partner_count: 7
+          time_limit_seconds: 8
+      - name: fix_and_optimize
+        label: coverage_medium_milp
+        size: medium
+        target: auto
+        work_off: released
+        engine: milp
+        parameters:
+          family: auto
+          target_policy: cycle_active
+          adjacent_days: 1
+          partner_count: 7
+          time_limit_seconds: 10
+      - name: fix_and_optimize
+        label: coverage_two_weekends_cp
+        size: large
+        target: max_weekends
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: weekend_linked
+          adjacent_days: 2
+          linked_weekends: 2
+          partner_count: 11
+          time_limit_seconds: 15
+      - name: fix_and_optimize
+        label: coverage_large_cp
+        size: large
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          target_policy: cycle_active
+          adjacent_days: 2
+          partner_count: 11
+          time_limit_seconds: 15
+      - name: fix_and_optimize
+        label: coverage_large_milp
+        size: large
+        target: auto
+        work_off: released
+        engine: milp
+        parameters:
+          family: auto
+          target_policy: cycle_active
+          adjacent_days: 2
+          partner_count: 11
+          time_limit_seconds: 20
+      - name: fix_and_optimize
+        label: coverage_broad_cp
+        size: extra_large
+        target: auto
+        work_off: released
+        engine: cp_sat
+        parameters:
+          family: auto
+          target_policy: cycle_active
+          adjacent_days: 2
+          partner_count: 19
+          time_limit_seconds: 25
+      - name: fix_and_optimize
+        label: coverage_broad_mixed_milp
+        size: extra_large
+        target: random
+        work_off: released
+        engine: milp
+        parameters:
+          family: mixed
+          adjacent_days: 2
+          partner_count: 19
+          time_limit_seconds: 30
+      algorithm: fix_and_optimize
+  local_branching_wide:
+    label: Local Branching - exploratory profile
+    algorithm: local_branching
+    settings:
+      critical_feasible: true
+      max_iterations: 10000
+      local_descent_max_attempts: 30
+      size_profiles:
+        small:
+          nurses: 2
+          window_days: 3
+          block_days: 2
+          max_changes: 4
+        medium:
+          nurses: 4
+          window_days: 7
+          block_days: 3
+          max_changes: 12
+        large:
+          nurses: 6
+          window_days: 10
+          block_days: 5
+          max_changes: 30
+      reconstruction:
+        engine: cp_sat
+        time_limit_seconds: 1.0
+        workers: 1
+        relative_gap: 0.0
+        max_fairness_refinements: 5
+      coverage:
+        mode: coverage_then_search
+        minimum_cheap_attempts: 12
+        minimum_reconstruction_attempts: 5
+        minimum_local_branching_attempts: 3
+        exploitation_after_coverage: true
+      neighborhoods:
+      - name: local_branching
+        label: coverage_milp_k1
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 1
+          solver_time_limits:
+          - 2
+          - 4
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k2
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 2
+          solver_time_limits:
+          - 3
+          - 6
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k3
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 3
+          solver_time_limits:
+          - 4
+          - 8
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k4
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 4
+          solver_time_limits:
+          - 5
+          - 10
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k6
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 6
+          solver_time_limits:
+          - 7
+          - 14
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k8
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 8
+          solver_time_limits:
+          - 10
+          - 20
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k12
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 12
+          solver_time_limits:
+          - 15
+          - 30
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k16
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 16
+          solver_time_limits:
+          - 20
+          - 40
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k20
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 20
+          solver_time_limits:
+          - 25
+          - 50
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_milp_k30
+        size: large
+        trials: 2
+        target: random
+        engine: milp
+        parameters:
+          radius: 30
+          solver_time_limits:
+          - 30
+          - 60
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k1
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 1
+          solver_time_limits:
+          - 2
+          - 4
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k2
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 2
+          solver_time_limits:
+          - 3
+          - 6
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k3
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 3
+          solver_time_limits:
+          - 4
+          - 8
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k4
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 4
+          solver_time_limits:
+          - 5
+          - 10
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k6
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 6
+          solver_time_limits:
+          - 7
+          - 14
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k8
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 8
+          solver_time_limits:
+          - 10
+          - 20
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k12
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 12
+          solver_time_limits:
+          - 15
+          - 30
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k16
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 16
+          solver_time_limits:
+          - 20
+          - 40
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k20
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 20
+          solver_time_limits:
+          - 25
+          - 50
+          retry_if: no_feasible
+      - name: local_branching
+        label: coverage_cp_k30
+        size: large
+        trials: 2
+        target: random
+        engine: cp_sat
+        parameters:
+          radius: 30
+          solver_time_limits:
+          - 30
+          - 60
+          retry_if: no_feasible
+      algorithm: local_branching

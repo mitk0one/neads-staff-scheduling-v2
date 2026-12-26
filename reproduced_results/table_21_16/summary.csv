@@ -1,0 +1,5 @@
+﻿start,method,runs,mean,median,standard_deviation,minimum,maximum,mean_improvement_percent,critical_free
+strong,vnd,1,9332,9332,,9332,9332,10.13,True
+strong,vns,1,9530,9530,,9530,9530,8.22,True
+strong,fix_and_optimize,1,8790,8790,,8790,8790,15.35,True
+strong,local_branching,1,9878,9878,,9878,9878,4.87,True

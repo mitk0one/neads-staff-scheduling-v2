@@ -1,0 +1,20 @@
+# configs/experiment.yaml
+# Main experiment: independent check of the uniform choice of actions
+# (dissertation, section 21.2.8, tables 21.23 and 21.24).
+# 5 seeds x 2 starting schedules x 30 minutes = about 5 hours.
+name: independent_check
+dissertation_table: table_21_23
+instance: data/Instance3.txt
+starts:
+  strong: data/start_strong_10384.json
+  weak: data/start_weak_60621.json
+
+methods: [uniform_alns]
+seeds: [16, 17, 18, 19, 20]
+time_limit_seconds: 1800
+evaluation_limit: null            # no limit on the number of evaluated schedules
+seed_namespace: final-pipeline-v1  # how the random seed is derived; do not change
+
+# Number of runs at the same time. It is 1 in the dissertation. With a larger value
+# the check is faster, but the runs slow each other down and the results get worse.
+parallel_runs: 1

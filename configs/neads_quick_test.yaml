@@ -1,0 +1,22 @@
+# configs/neads_quick_test.yaml
+# Short trial of the NEADS training (a few minutes).
+# The results are NOT results from the dissertation.
+name: neads_quick_test
+instance: data/Instance3.txt
+starts:
+  strong: data/start_strong_10384.json
+  weak: data/start_weak_60621.json
+neads_config: custom_neat/config_neads_controller.ini
+
+training:
+  evolution_seed: 2101
+  first_network_seed: 2301                               # 8 networks
+  connection_density: [[0.05, 2], [0.5, 2], [1.0, 4]]   # [share of connections, number of networks]
+  minimum_usable_actions: 4
+  search_seeds: [301, 302]
+  budget: {evaluations: 40, seconds: 5}
+  save_generations: [2]
+
+validation:
+  search_seeds: [307]
+  budget: {evaluations: 40, seconds: 5}

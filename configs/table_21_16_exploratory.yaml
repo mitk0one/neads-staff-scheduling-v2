@@ -1,0 +1,14 @@
+# Exploratory check with a larger budget (table 21.16, second and third row).
+# 8 runs x at most 30 minutes = up to 4 hours.
+name: table_21_16_exploratory
+dissertation_table: table_21_16_exploratory
+instance: data/Instance3.txt
+starts:
+  strong: data/start_strong_10384.json
+  weak: data/start_weak_60621.json
+
+methods: [vnd_wide, vns_wide, fix_and_optimize_wide, local_branching_wide]
+seeds: [8]
+time_limit_seconds: 1800
+evaluation_limit: 1200
+parallel_runs: 1

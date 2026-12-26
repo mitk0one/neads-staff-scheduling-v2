@@ -1,0 +1,28 @@
+{
+  "description": "Good starting schedule: exact method (MILP, SciPy/HiGHS), 300 seconds, 9 September 2026.",
+  "total_penalty": 10384,
+  "critical_penalty": 0,
+  "fingerprint": "sha256:734bfa03e98880715e8a4dd964c0bb8ed23dbd872f4d492f14cc00e743f25a20",
+  "schedule": {
+    "A": ["Off", "Off", "Off", "D", "D", "D", "D", "D", "Off", "Off", "E", "E", "D", "D"],
+    "B": ["Off", "D", "D", "D", "D", "Off", "Off", "E", "L", "L", "Off", "Off", "L", "L"],
+    "C": ["Off", "Off", "Off", "D", "D", "D", "L", "L", "Off", "Off", "Off", "L", "L", "L"],
+    "D": ["Off", "L", "L", "Off", "Off", "E", "E", "E", "E", "L", "Off", "Off", "E", "E"],
+    "E": ["E", "Off", "Off", "Off", "E", "E", "E", "Off", "Off", "E", "E", "E", "E", "E"],
+    "F": ["Off", "D", "D", "Off", "Off", "E", "E", "E", "E", "E", "Off", "Off", "D", "D"],
+    "G": ["Off", "E", "E", "Off", "Off", "E", "E", "E", "Off", "E", "L", "L", "L", "Off"],
+    "H": ["D", "Off", "E", "E", "L", "L", "L", "Off", "Off", "D", "D", "L", "Off", "Off"],
+    "I": ["D", "D", "D", "D", "L", "Off", "Off", "L", "L", "L", "Off", "Off", "Off", "E"],
+    "J": ["E", "E", "Off", "Off", "Off", "D", "D", "D", "D", "D", "Off", "Off", "D", "D"],
+    "K": ["D", "D", "D", "Off", "Off", "Off", "Off", "D", "D", "D", "D", "D", "D", "Off"],
+    "L": ["L", "L", "Off", "Off", "Off", "D", "D", "D", "D", "D", "L", "Off", "Off", "D"],
+    "M": ["Off", "Off", "E", "D", "D", "Off", "Off", "Off", "E", "E", "D", "L", "L", "L"],
+    "N": ["Off", "Off", "D", "L", "L", "L", "L", "Off", "Off", "Off", "D", "D", "D", "D"],
+    "O": ["L", "L", "L", "Off", "Off", "Off", "Off", "D", "D", "D", "D", "D", "L", "Off"],
+    "P": ["L", "Off", "Off", "E", "Off", "Off", "E", "Off", "Off", "L", "Off", "Off", "Off", "Off"],
+    "Q": ["Off", "Off", "Off", "L", "L", "Off", "Off", "D", "Off", "Off", "Off", "Off", "D", "Off"],
+    "R": ["Off", "Off", "Off", "E", "D", "D", "D", "Off", "Off", "Off", "Off", "Off", "Off", "Off"],
+    "S": ["Off", "E", "L", "Off", "Off", "Off", "E", "L", "Off", "Off", "Off", "Off", "Off", "Off"],
+    "T": ["Off", "Off", "Off", "E", "E", "D", "D", "Off", "Off", "Off", "Off", "Off", "Off", "Off"]
+  }
+}
