@@ -1,0 +1,10 @@
+comparison,deltas,left,losses,mean_delta,median_delta,right,sd_delta,seeds,start,ties,units,wins
+PRIMARY,"[996.0, -528.0, 941.0, 1072.0]",robust_multiseed_g12,3,620.25,968.5,scratch_no_pso_g06,767.381858442501,"[4137, 4138, 4139, 4140]",strong,0,canonical penalty points,1
+PRIMARY,"[3766.0, 1339.0, 486.0, -169.0]",robust_multiseed_g12,3,1355.5,912.5,scratch_no_pso_g06,1721.5219042076305,"[4137, 4138, 4139, 4140]",weak,0,canonical penalty points,1
+PRIMARY,"[0.24841655652242162, 0.027284124072556343, 0.07864941234511105, 0.054496550446304935]",robust_multiseed_g12,4,0.10221166084659848,0.066572981395708,scratch_no_pso_g06,0.09970275589899176,"[4137, 4138, 4139, 4140]",balanced,0,same-seed Uniform-normalized ratio difference,0
+PRIMARY,"[934.0, -666.0, 809.0, 934.0]",robust_multiseed_g12,3,502.75,871.5,uniform,781.3916538245508,"[4137, 4138, 4139, 4140]",strong,0,canonical penalty points,1
+PRIMARY,"[1683.0, 2838.0, 2901.0, -1419.0]",robust_multiseed_g12,3,1500.75,2260.5,uniform,2025.4293989176715,"[4137, 4138, 4139, 4140]",weak,0,canonical penalty points,1
+PRIMARY,"[0.1391453912210297, 0.08170055549050984, 0.19390983060769648, -0.006576314900528242]",robust_multiseed_g12,3,0.10204486560467695,0.11042297335576977,uniform,0.08568950267172253,"[4137, 4138, 4139, 4140]",balanced,0,same-seed Uniform-normalized ratio difference,1
+SECONDARY,"[-194.0, -994.0, -285.0, -155.0]",robust_multiseed_g12,0,-407.0,-239.5,robust_multiseed_g06,395.105892978916,"[4137, 4138, 4139, 4140]",strong,0,canonical penalty points,4
+SECONDARY,"[-81.0, 3763.0, -2199.0, -342.0]",robust_multiseed_g12,1,285.25,-211.5,robust_multiseed_g06,2502.9199447844912,"[4137, 4138, 4139, 4140]",weak,0,canonical penalty points,3
+SECONDARY,"[-0.015272678687406838, 0.1024850503237109, -0.12817434799416885, -0.02345540477362313]",robust_multiseed_g12,1,-0.016104345282871982,-0.019364041730514984,robust_multiseed_g06,0.09430068929229747,"[4137, 4138, 4139, 4140]",balanced,0,same-seed Uniform-normalized ratio difference,3

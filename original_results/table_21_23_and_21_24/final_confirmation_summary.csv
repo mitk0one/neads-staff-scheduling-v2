@@ -1,0 +1,3 @@
+start,n,seeds,values,mean,median,standard_deviation,minimum,maximum,mean_improvement,mean_improvement_percent,Critical,mean_Contract,mean_Fairness,mean_Soft
+strong,5,"[16, 17, 18, 19, 20]","[8710, 8532, 8730, 8610, 8257]",8567.8,8610,191.17321988186524,8257,8730,1816.2000000000007,17.490369799691837,0,6960,1351.8,256
+weak,5,"[16, 17, 18, 19, 20]","[10666, 9706, 9806, 9644, 9967]",9957.8,9806,414.2912019340985,9644,10666,50663.2,83.57367908810478,0,8580,977.8,400
