@@ -77,6 +77,9 @@ python main_experiments.py
 
 ## Свързани хранилища
 
+- [Планиране на софтуерен екип – версия 1](https://github.com/mitk0one/ga-software-team-planning)
+- [Планиране на софтуерен екип – версия 2](https://github.com/mitk0one/ga-software-team-planning-v2)
+- [Преместване на товари в склад](https://github.com/mitk0one/neads-warehouse-relocation)
 - [Графици за персонал – версия 1](https://github.com/mitk0one/neads-staff-scheduling-v1)
 
 ## Лиценз и цитиране
