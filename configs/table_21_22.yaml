@@ -1,4 +1,4 @@
-# Sequences with a separate final stage (table 21.22).
+# Sequences with a separate final stage (table 21.2.8-1).
 # 4 sequences x 8 seeds x 2 starting schedules x 30 minutes = about 32 hours.
 name: table_21_22
 dissertation_table: table_21_22

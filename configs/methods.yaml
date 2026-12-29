@@ -967,7 +967,7 @@ methods:
           retry_if: no_feasible
       algorithm: local_branching
   local_branching_standard:
-    label: Local Branching - standard profile (table 21.17)
+    label: Local Branching - standard profile (table 21.2.6-1)
     algorithm: local_branching
     settings:
       critical_feasible: true
@@ -1086,7 +1086,7 @@ methods:
           retry_if: no_feasible
       algorithm: local_branching
   vnd_wide:
-    label: VND - exploratory profile (table 21.16)
+    label: VND - exploratory profile (table 21.2.5-2)
     algorithm: vnd
     settings:
       critical_feasible: true
@@ -1219,7 +1219,7 @@ methods:
           time_limit_seconds: 10
       algorithm: vnd
   vns_wide:
-    label: VNS - exploratory profile (table 21.16)
+    label: VNS - exploratory profile (table 21.2.5-2)
     algorithm: vns
     settings:
       critical_feasible: true

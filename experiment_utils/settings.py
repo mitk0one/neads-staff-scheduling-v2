@@ -22,9 +22,9 @@ def load_yaml(path: str | Path) -> dict:
 def search_seed(seed: int, stage: str, namespace: str | None) -> int:
     """Seed of the random generator used in one run.
 
-    Without a namespace the seed is used as it is (tables 21.16 and 21.17).
+    Without a namespace the seed is used as it is (tables 21.2.5-2 and 21.2.6-1).
     With a namespace it is derived with SHA-256, as in the comparison of the
-    final stages (table 21.22) and in the independent check (table 21.23).
+    final stages (table 21.2.8-1) and in the independent check (table 21.2.8-2).
     """
     if not namespace:
         return int(seed)

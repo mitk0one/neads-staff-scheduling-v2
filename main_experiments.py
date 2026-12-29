@@ -1,6 +1,6 @@
 """Main entry point: improving a finished staff schedule (version 2 of the task).
 
-    python main_experiments.py                                  independent check (table 21.23)
+    python main_experiments.py                                  independent check (table 21.2.8-2)
     python main_experiments.py --config configs/quick_test.yaml short trial run
     python main_experiments.py --dry-run                        shows only the number of runs and the time
 

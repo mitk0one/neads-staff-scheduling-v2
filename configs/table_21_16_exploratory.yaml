@@ -1,4 +1,4 @@
-# Exploratory check with a larger budget (table 21.16, second and third row).
+# Exploratory check with a larger budget (table 21.2.5-2, second and third row).
 # 8 runs x at most 30 minutes = up to 4 hours.
 name: table_21_16_exploratory
 dissertation_table: table_21_16_exploratory

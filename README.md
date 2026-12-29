@@ -34,7 +34,7 @@ python -m pytest tests
 # Кратка проба (около 2 минути)
 python main_experiments.py --config configs/quick_test.yaml
 
-# Основен експеримент, таблица 21.23 (около 5 часа)
+# Основен експеримент, таблица 21.2.8-2 (около 5 часа)
 python main_experiments.py
 ```
 
@@ -44,11 +44,11 @@ python main_experiments.py
 
 | Таблица | Команда | Най-дълго време |
 |---|---|---:|
-| 21.16, първи ред | `python main_experiments.py --config configs/table_21_16.yaml` | 40 минути |
-| 21.16, втори и трети ред | `python main_experiments.py --config configs/table_21_16_exploratory.yaml` | 4 часа |
-| 21.17 | `python main_experiments.py --config configs/table_21_17.yaml` | 50 часа |
-| 21.20 (NEADS без PSO) | `python main_neads_controller.py` | 72 часа |
-| 21.22 | `python main_experiments.py --config configs/table_21_22.yaml` | 32 часа |
+| 21.2.5-2, първи ред | `python main_experiments.py --config configs/table_21_16.yaml` | 40 минути |
+| 21.2.5-2, втори и трети ред | `python main_experiments.py --config configs/table_21_16_exploratory.yaml` | 4 часа |
+| 21.2.6-1 | `python main_experiments.py --config configs/table_21_17.yaml` | 50 часа |
+| 21.2.7-3 (NEADS без PSO) | `python main_neads_controller.py` | 72 часа |
+| 21.2.8-1 | `python main_experiments.py --config configs/table_21_22.yaml` | 32 часа |
 
 ## Структура
 
@@ -64,9 +64,11 @@ python main_experiments.py
 | `reproduced_results/`, `reference/` | Повторна проверка и стойности за съпоставка |
 | `tests/` | Автоматични проверки |
 
+Имената на файловете и папките запазват по-ранната номерация на таблиците, например `table_21_16` съответства на таблица 21.2.5-2 в дисертацията. Останалите съответствия са в `original_results/README.md`.
+
 ## Резултати
 
-Независима проверка на равновероятния избор (таблица 21.23, по пет изпълнения):
+Независима проверка на равновероятния избор (таблица 21.2.8-2, по пет изпълнения):
 
 | Начален график | Начално наказание | Средно крайно наказание | Намаление |
 |---|---:|---:|---:|

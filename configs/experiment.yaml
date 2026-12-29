@@ -1,6 +1,6 @@
 # configs/experiment.yaml
 # Main experiment: independent check of the uniform choice of actions
-# (dissertation, section 21.2.8, tables 21.23 and 21.24).
+# (dissertation, section 21.2.8, tables 21.2.8-2 and 21.2.8-3).
 # 5 seeds x 2 starting schedules x 30 minutes = about 5 hours.
 name: independent_check
 dissertation_table: table_21_23

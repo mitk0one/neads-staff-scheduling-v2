@@ -1,4 +1,4 @@
-"""The initial population of 30 networks (table 21.20) is the same as with the original code.
+"""The initial population of 30 networks (table 21.2.7-3) is the same as with the original code.
 
 The structure of the networks must match exactly. The weights are compared to 9 decimal
 places, because Windows and Linux may differ in the last (16th-17th) digit of a random number.

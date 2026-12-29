@@ -12,7 +12,7 @@ def inst():
     return parse_instance(str(ROOT / "data/Instance3.txt"))
 
 
-# Table 21.11: total, contract, fairness, preferences
+# Table 21.2.2-2: total, contract, fairness, preferences
 @pytest.mark.parametrize("file, expected", [
     ("start_strong_10384.json", (10384, 8700, 1404, 280)),
     ("start_weak_60621.json", (60621, 54100, 5241, 1280)),

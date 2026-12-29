@@ -1,6 +1,6 @@
 # configs/neads_controller.yaml
 # Training NEADS as a controller by the quality of the final schedule:
-# new population, without PSO (dissertation, section 21.2.7, table 21.20).
+# new population, without PSO (dissertation, section 21.2.7, table 21.2.7-3).
 # Training: 30 networks x 12 generations x 2 schedules, at most 5 minutes each:
 # up to about 60 hours. The validation adds up to about 12 hours.
 name: neads_controller
@@ -20,5 +20,5 @@ training:
   save_generations: [6, 12]
 
 validation:
-  search_seeds: [307, 308, 309, 310]     # for table 21.21: [4137, 4138, 4139, 4140]
+  search_seeds: [307, 308, 309, 310]     # for table 21.2.7-4: [4137, 4138, 4139, 4140]
   budget: {evaluations: 400, seconds: 1800}
